@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VittaDoc - Gizlilik Politikası / Privacy Policy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tr: #0f172a;
+      --en: #1e293b;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --badge-bg: #dbeafe;
+      --badge-text: #1d4ed8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--tr);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== Sticky Top Header ===== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-header .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+    .brand span {
+      font-weight: 800;
+      font-size: 1.1875rem;
+      letter-spacing: -0.02em;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-privacy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: var(--tr);
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      border-radius: 10px;
+      border: 1px solid var(--tr);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-privacy:hover { background: #334155; border-color: #334155; transform: translateY(-1px); }
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .lang-toggle .active { color: var(--accent); }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      padding: 96px 24px 64px;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 32px;
+      background: var(--tr);
+      color: #fff !important;
+      font-weight: 800;
+      font-size: 1.125rem;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+    }
+    .btn-download:hover { background: #334155; transform: translateY(-2px); box-shadow: 0 20px 35px -5px rgba(15, 23, 42, 0.2); }
+    .btn-download:active { transform: translateY(0); }
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.9375rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ===== Phones Section ===== */
+    .phones {
+      padding: 80px 24px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 48px;
+      letter-spacing: -0.02em;
+    }
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      justify-items: center;
+    }
+    .phone-card {
+      position: relative;
+      width: 320px;
+      height: 620px;
+      background: #1e293b;
+      border-radius: 40px;
+      padding: 24px 16px 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .phone-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 40px;
+      border: 12px solid #334155;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .phone-content {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      background: #f8fafc;
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .phone-bar {
+      width: 96px;
+      height: 20px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      position: relative;
+    }
+    .phone-bar::after {
+      content: '';
+      position: absolute;
+      left: 6px; top: 3px; right: 6px; bottom: 3px;
+      background: #cbd5e1;
+      border-radius: 6px;
+    }
+    .phone-indicators {
+      display: flex;
+      gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .dot.active { background: #22c55e; box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3); }
+    .phone-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .phone-tag {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .phone-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--tr);
+    }
+    .member-selector {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .member-selector::-webkit-scrollbar { display: none; }
+    .member-pill {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tr);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .member-pill.active {
+      border-color: var(--accent);
+      background: #eff6ff;
+      color: var(--accent);
+    }
+    .member-pill:hover { border-color: var(--accent); }
+    .doc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .doc-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .doc-info h4 { font-size: 0.9375rem; font-weight: 700; color: var(--tr); }
+    .doc-info span { font-size: 0.8125rem; color: var(--muted); }
+    .doc-action {
+      margin-left: auto;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .biomarker-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .biomarker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .biomarker-row:last-child { border-bottom: none; }
+    .biomarker-name { font-weight: 600; font-size: 0.9375rem; color: var(--tr); }
+    .biomarker-value { font-weight: 700; font-size: 1rem; }
+    .biomarker-normal { color: #16a34a; }
+    .biomarker-low { color: #dc2626; }
+    .biomarker-note {
+      margin-top: 14px;
+      padding: 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      color: #991b1b;
+    }
+    .questions {
+      margin-top: 14px;
+    }
+    .questions h5 { font-size: 0.875rem; font-weight: 800; color: var(--tr); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .questions ul { list-style: disc inside; color: var(--muted); font-size: 0.875rem; gap: 4px; display: flex; flex-direction: column; }
+    .questions li { margin-bottom: 4px; }
+
+    .rx-list {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .rx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9375rem;
+    }
+    .rx-item:last-child { border-bottom: none; }
+    .rx-med { font-weight: 700; color: var(--tr); }
+    .rx-dose { color: var(--muted); }
+    .rx-schedule { font-weight: 600; color: var(--accent); }
+    .rx-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      background: var(--tr);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .rx-btn:hover { background: #334155; }
+
+    .phone-footer {
+      padding: 12px 18px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .phone-footer .time { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .nav-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: #cbd5e1; }
+    .nav-dot.active { background: var(--accent); }
+
+    /* ===== Feature Cards ===== */
+    .features {
+      padding: 80px 24px;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.08); }
+    .feature-icon {
+      font-size: 2.25rem;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 { font-size: 1.125rem; font-weight: 800; margin-bottom: 10px; color: var(--tr); }
+    .feature-card p { font-size: 0.9375rem; color: var(--muted); line-height: 1.6; }
+
+    /* ===== Disclaimer ===== */
+    .disclaimer {
+      padding: 56px 24px;
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .disclaimer .box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-left: 4px solid var(--danger);
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+    .disclaimer .box strong { color: var(--danger); }
+    .disclaimer .box p { color: var(--muted); font-size: 0.9375rem; margin-top: 8px; line-height: 1.7; }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 56px 24px 32px;
+      background: var(--tr);
+      color: #94a3b8;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .footer-brand img { width: 32px; height: 32px; border-radius: 6px; }
+    .footer-brand span { color: #ffffff; font-weight: 800; font-size: 1.125rem; }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #ffffff; }
+    .footer-copy {
+      font-size: 0.8125rem;
+      color: #64748b;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .top-header .container { padding: 10px 16px; }
+      .nav-right { gap: 10px; }
+      .btn-privacy { padding: 8px 14px; font-size: 0.875rem; }
+      .lang-toggle { padding: 8px 12px; font-size: 0.8125rem; }
+      .hero { padding: 72px 16px 48px; }
+      .phone-card { width: 280px; height: 540px; }
+      .footer-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Sticky Top Header ===== -->
+  <header class="top-header">
+    <div class="container">
+      <div class="brand">
+        <img src="assets/vittadoc_logo_light.png" alt="VittaDoc logo" />
+        <span>VittaDoc</span>
+      </div>
+      <div class="nav-right">
+        <a href="privacy-policy.html" class="btn-privacy" target="_blank" rel="noopener noreferrer">
+          🔒 Gizlilik Politikası / Privacy Policy
+        </a>
+        <div class="lang-toggle" id="langToggle">
+          <span>TR</span> | <span class="active">EN</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero">
+    <h1>Gizlilik Önce, Sağlık Her Zaman &nbsp;|&nbsp; Privacy First, Health Always</h1>
+    <p>VittaDoc, tüm tıbbi belgelerinizi cihazınızda tutar. İnternet gerektirmez. Hiçbir veri buluta yüklenmez.</p>
+    <p>VittaDoc keeps all your medical records on your device. No internet required. No data is ever uploaded to the cloud.</p>
+    <div class="hero-actions">
+      <a href="https://github.com" class="btn-download" target="_blank" rel="noopener noreferrer">
+        ⬇ Android İndir / Download APK (v1.3.0 • 35 MB)
+      </a>
+    </div>
+    <div class="badge-chip">100% Offline &nbsp;•&nbsp; Yerel Yapay Zeka &nbsp;•&nbsp; Hiç Reklam Yok</div>
+  </section>
+
+  <!-- ===== Phone Mockups ===== -->
+  <section class="phones">
+    <h2 class="section-title">Uygulama Ön Görüleri &nbsp;|&nbsp; App UI Previews</h2>
+    <div class="phones-grid">
+
+      <!-- Phone 1: Family Vaults -->
+      <div class="phone-card">
+        <div class="phone-tag">100% Offline</div>
+        <div class="phone-content">
+          <div class="phone-header">
+            <div class="phone-bar"></div>
+            <div class="phone-indicators">
+              <div class="dot active"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+          <div class="phone-body">
+            <div class="phone-label">Aile Tresoru / Family Vault</div>
+            <div class="member-selector">
+              <div class="member-pill active">Mehmet</div>
+              <div class="member-pill">Fatma</div>
+              <div class="member-pill">Duru</div>
+              <div class="member-pill">Derin</div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon">📄</div>
+              <div class="doc-info">
+                <h4>Kan Testi Raporu.pdf</h4>
+                <span>24 Kasım 2026 • 2 MB</span>
+              </div>
+              <div class="doc-action">Görüntüle</div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon">📄</div>
+              <div class="doc-info">
+                <h4>URJ Reçetesi.pdf</h4>
+                <span>18 Kasım 2026 • 1.1 MB</span>
+              </div>
+              <div class="doc-action">Görüntüle</div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon">📄</div>
+              <div class="doc-info">
+                <h4>MRG Sonucu.pdf</h4>
+                <span>5 Kasım 2026 • 4.3 MB</span>
+              </div>
+              <div class="doc-action">Görüntüle</div>
+            </div>
+          </div>
+          <div class="phone-footer">
+            <span class="time">10:42</span>
+            <div class="nav-dots">
+              <div class="nav-dot active"></div>
+              <div class="nav-dot"></div>
+              <div class="nav-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone 2: On-Device AI Summary -->
+      <div class="phone-card">
+        <div class="phone-tag">Yerel AI / On-Device AI</div>
+        <div class="phone-content">
+          <div class="phone-header">
+            <div class="phone-bar"></div>
+            <div class="phone-indicators">
+              <div class="dot"></div>
+              <div class="dot active"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+          <div class="phone-body">
+            <div class="phone-label">Canlı Laboratuvar Özeti / Live Lab Summary</div>
+            <div class="biomarker-card">
+              <div class="biomarker-row">
+                <span class="biomarker-name">Hemoglobin</span>
+                <span class="biomarker-value biomarker-normal">13.8 g/dL · Normal</span>
+              </div>
+              <div class="biomarker-row">
+                <span class="biomarker-name">Vitamin D</span>
+                <span class="biomarker-value biomarker-low">18 ng/mL · Düşük</span>
+              </div>
+              <div class="biomarker-note">
+                💡 Düşük Vitamin D değeri, kemik sağlığınızı etkileyebilir. Doktorunuza danışın.
+              </div>
+              <div class="questions">
+                <h5>Doktorunuzda Sorulacaklar</h5>
+                <ul>
+                  <li>D vitamini takviyesi almalı mıyım?</li>
+                  <li>Kan testi ne sıklıkta tekrarlanmalı?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="phone-footer">
+            <span class="time">10:43</span>
+            <div class="nav-dots">
+              <div class="nav-dot"></div>
+              <div class="nav-dot active"></div>
+              <div class="nav-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone 3: Rx Reminder Bridge -->
+      <div class="phone-card">
+        <div class="phone-tag">Reçeteler / Prescriptions</div>
+        <div class="phone-content">
+          <div class="phone-header">
+            <div class="phone-bar"></div>
+            <div class="phone-indicators">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot active"></div>
+            </div>
+          </div>
+          <div class="phone-body">
+            <div class="phone-label">Eklenen İlaçlar / Added Medications</div>
+            <div class="rx-list">
+              <div class="rx-item">
+                <div>
+                  <div class="rx-med">Amlodipin 5 mg</div>
+                  <div class="rx-dose">2×1 Sabah / Akşam</div>
+                </div>
+                <span class="rx-schedule">08:00 · 20:00</span>
+              </div>
+              <div class="rx-item">
+                <div>
+                  <div class="rx-med">Atorvastatin 20 mg</div>
+                  <div class="rx-dose">1×1 Akşam</div>
+                </div>
+                <span class="rx-schedule">20:00</span>
+              </div>
+            </div>
+            <button class="rx-btn">Takvime Ekle / Add to Phone Calendar</button>
+          </div>
+          <div class="phone-footer">
+            <span class="time">10:44</span>
+            <div class="nav-dots">
+              <div class="nav-dot"></div>
+              <div class="nav-dot"></div>
+              <div class="nav-dot active"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Feature Cards ===== -->
+  <section class="features">
+    <h2 class="section-title">Özellikler &nbsp;|&nbsp; Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Sıfır Bulut / Zero Cloud</h3>
+        <p>Tüm verileriniz yalnızca cihazınızda saklanır. Hiçbir şey sunucuya yüklenmez.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Yerel AI / On-Device AI</h3>
+        <p>Canlı laboratuvar sonuçlarınızın cihaz içi özetini, çevrimdışı olarak alın.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👨‍👩‍👧‍👦</div>
+        <h3>Aile Tresoru / Family Vault</h3>
+        <p>Aile üyeleriniz için ayrı profiller oluşturun ve belgelerini tek yerde tutun.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💊</div>
+        <h3>Reçeteler / Prescriptions</h3>
+        <p>Eczane reçetelerinden ilaçları çıkarın ve telefon takviminize ekleyin.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Medical Disclaimer ===== -->
+  <section class="disclaimer">
+    <div class="box">
+      <strong>🩺 Tıbbi Uyarı / Medical Disclaimer</strong>
+      <p>VittaDoc, yalnızca tıbbi belgelerinizi düzenlemek ve hatırlatmak için bir araçtır. Teşhis koymaz, tedavi önerisinde bulunmaz ve profesyonel tıbbi tavsiyenin yerini geçemez. Herhangi bir tıbbi kararla ilgili olarak her zaman lisanslı bir sağlık profesionalesine danışın.</p>
+      <p>VittaDoc is a tool for organizing and reminding you of your medical records only. It does not diagnose, does not provide treatment advice, and is not a substitute for professional medical advice. Always consult a licensed healthcare professional for any medical decisions.</p>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="footer-brand">
+      <img src="assets/f4m3dude_logo.png" alt="F4M3DuDe Co. logo" />
+      <span>F4M3DuDe Co.</span>
+    </div>
+    <div class="footer-links">
+      <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Gizlilik Politikası / Privacy Policy</a>
+      <a href="#">İletişim / Contact</a>
+      <a href="#">Hakkında / About</a>
+    </div>
+    <div class="footer-copy">
+      © 2026 F4M3DuDe Co. — VittaDoc v1.3.0 · Low-Fantasy Northern Medieval · 100% Offline
+    </div>
+  </footer>
+
+  <script>
+    // Language toggle TR | EN
+    const toggle = document.getElementById('langToggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const tr = toggle.children[0];
+        const en = toggle.children[2];
+        const trActive = tr.classList.contains('active');
+        tr.classList.toggle('active', !trActive);
+      });
+    }
+  </script>
+</body>
+</html>
