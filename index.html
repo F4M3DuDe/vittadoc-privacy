@@ -30,8 +30,14 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    body.lang-tr { color: var(--tr); }
+    body.lang-en { color: var(--en); }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
+
+    /* ===== Single-Language Display ===== */
+    body.lang-tr [data-lang="en"] { display: none !important; }
+    body.lang-en [data-lang="tr"] { display: none !important; }
 
     /* ===== Sticky Top Header ===== */
     .top-header {
@@ -500,7 +506,7 @@
     }
   </style>
 </head>
-<body>
+<body class="lang-tr">
 
   <!-- ===== Sticky Top Header ===== -->
   <header class="top-header">
@@ -511,10 +517,10 @@
       </div>
       <div class="nav-right">
         <a href="privacy-policy.html" class="btn-privacy" target="_blank" rel="noopener noreferrer">
-          🔒 Gizlilik Politikası / Privacy Policy
+          🔒 <span data-lang="tr">Gizlilik Politikası</span> <span data-lang="en">Privacy Policy</span>
         </a>
         <div class="lang-toggle" id="langToggle">
-          <span>TR</span> | <span class="active">EN</span>
+          <span data-lang="tr">TR</span> | <span data-lang="en">EN</span>
         </div>
       </div>
     </div>
@@ -522,25 +528,31 @@
 
   <!-- ===== Hero Section ===== -->
   <section class="hero">
-    <h1>Gizlilik Önce, Sağlık Her Zaman &nbsp;|&nbsp; Privacy First, Health Always</h1>
-    <p>VittaDoc, tüm tıbbi belgelerinizi cihazınızda tutar. İnternet gerektirmez. Hiçbir veri buluta yüklenmez.</p>
-    <p>VittaDoc keeps all your medical records on your device. No internet required. No data is ever uploaded to the cloud.</p>
+    <h1>
+      <span data-lang="tr">Gizlilik Önce, Sağlık Her Zaman</span> &nbsp;|&nbsp; <span data-lang="en">Privacy First, Health Always</span>
+    </h1>
+    <p data-lang="tr">VittaDoc, tüm tıbbi belgelerinizi cihazınızda tutar. İnternet gerektirmez. Hiçbir veri buluta yüklenmez.</p>
+    <p data-lang="en">VittaDoc keeps all your medical records on your device. No internet required. No data is ever uploaded to the cloud.</p>
     <div class="hero-actions">
       <a href="https://github.com" class="btn-download" target="_blank" rel="noopener noreferrer">
-        ⬇ Android İndir / Download APK (v1.3.0 • 35 MB)
+        ⬇ <span data-lang="tr">Android İndir</span> <span data-lang="en">Download APK</span> <span data-lang="tr">(v1.3.0 • 35 MB)</span> <span data-lang="en">(v1.3.0 • 35 MB)</span>
       </a>
     </div>
-    <div class="badge-chip">100% Offline &nbsp;•&nbsp; Yerel Yapay Zeka &nbsp;•&nbsp; Hiç Reklam Yok</div>
+    <div class="badge-chip">
+      100% Offline &nbsp;•&nbsp; <span data-lang="tr">Yerel Yapay Zeka</span> <span data-lang="en">On-Device AI</span> &nbsp;•&nbsp; <span data-lang="tr">Hiç Reklam Yok</span> <span data-lang="en">No Ads</span>
+    </div>
   </section>
 
   <!-- ===== Phone Mockups ===== -->
   <section class="phones">
-    <h2 class="section-title">Uygulama Ön Görüleri &nbsp;|&nbsp; App UI Previews</h2>
+    <h2 class="section-title">
+      <span data-lang="tr">Uygulama Ön Görüleri</span> &nbsp;|&nbsp; <span data-lang="en">App UI Previews</span>
+    </h2>
     <div class="phones-grid">
 
       <!-- Phone 1: Family Vaults -->
       <div class="phone-card">
-        <div class="phone-tag">100% Offline</div>
+        <div class="phone-tag"><span data-lang="tr">100% Offline</span> <span data-lang="en">100% Offline</span></div>
         <div class="phone-content">
           <div class="phone-header">
             <div class="phone-bar"></div>
@@ -551,7 +563,9 @@
             </div>
           </div>
           <div class="phone-body">
-            <div class="phone-label">Aile Tresoru / Family Vault</div>
+            <div class="phone-label">
+              <span data-lang="tr">Aile Tresoru</span> <span data-lang="en">Family Vault</span>
+            </div>
             <div class="member-selector">
               <div class="member-pill active">Mehmet</div>
               <div class="member-pill">Fatma</div>
@@ -561,26 +575,26 @@
             <div class="doc-item">
               <div class="doc-icon">📄</div>
               <div class="doc-info">
-                <h4>Kan Testi Raporu.pdf</h4>
+                <h4 data-lang="tr">Kan Testi Raporu.pdf</h4> <h4 data-lang="en">Blood Test Report.pdf</h4>
                 <span>24 Kasım 2026 • 2 MB</span>
               </div>
-              <div class="doc-action">Görüntüle</div>
+              <div class="doc-action" data-lang="tr">Görüntüle</div> <div class="doc-action" data-lang="en">View</div>
             </div>
             <div class="doc-item">
               <div class="doc-icon">📄</div>
               <div class="doc-info">
-                <h4>URJ Reçetesi.pdf</h4>
+                <h4 data-lang="tr">URJ Reçetesi.pdf</h4> <h4 data-lang="en">URJ Prescription.pdf</h4>
                 <span>18 Kasım 2026 • 1.1 MB</span>
               </div>
-              <div class="doc-action">Görüntüle</div>
+              <div class="doc-action" data-lang="tr">Görüntüle</div> <div class="doc-action" data-lang="en">View</div>
             </div>
             <div class="doc-item">
               <div class="doc-icon">📄</div>
               <div class="doc-info">
-                <h4>MRG Sonucu.pdf</h4>
+                <h4 data-lang="tr">MRG Sonucu.pdf</h4> <h4 data-lang="en">MRI Result.pdf</h4>
                 <span>5 Kasım 2026 • 4.3 MB</span>
               </div>
-              <div class="doc-action">Görüntüle</div>
+              <div class="doc-action" data-lang="tr">Görüntüle</div> <div class="doc-action" data-lang="en">View</div>
             </div>
           </div>
           <div class="phone-footer">
@@ -596,7 +610,7 @@
 
       <!-- Phone 2: On-Device AI Summary -->
       <div class="phone-card">
-        <div class="phone-tag">Yerel AI / On-Device AI</div>
+        <div class="phone-tag"><span data-lang="tr">Yerel AI</span> <span data-lang="en">On-Device AI</span></div>
         <div class="phone-content">
           <div class="phone-header">
             <div class="phone-bar"></div>
@@ -607,7 +621,9 @@
             </div>
           </div>
           <div class="phone-body">
-            <div class="phone-label">Canlı Laboratuvar Özeti / Live Lab Summary</div>
+            <div class="phone-label">
+              <span data-lang="tr">Canlı Laboratuvar Özeti</span> <span data-lang="en">Live Lab Summary</span>
+            </div>
             <div class="biomarker-card">
               <div class="biomarker-row">
                 <span class="biomarker-name">Hemoglobin</span>
@@ -618,13 +634,13 @@
                 <span class="biomarker-value biomarker-low">18 ng/mL · Düşük</span>
               </div>
               <div class="biomarker-note">
-                💡 Düşük Vitamin D değeri, kemik sağlığınızı etkileyebilir. Doktorunuza danışın.
+                💡 <span data-lang="tr">Düşük Vitamin D değeri, kemik sağlığınızı etkileyebilir. Doktorunuza danışın.</span> <span data-lang="en">Low Vitamin D levels may affect your bone health. Consult your doctor.</span>
               </div>
               <div class="questions">
-                <h5>Doktorunuzda Sorulacaklar</h5>
+                <h5><span data-lang="tr">Doktorunuzda Sorulacaklar</span> <span data-lang="en">Questions for Your Doctor</span></h5>
                 <ul>
-                  <li>D vitamini takviyesi almalı mıyım?</li>
-                  <li>Kan testi ne sıklıkta tekrarlanmalı?</li>
+                  <li><span data-lang="tr">D vitamini takviyesi almalı mıyım?</span> <span data-lang="en">Should I take a vitamin D supplement?</span></li>
+                  <li><span data-lang="tr">Kan testi ne sıklıkta tekrarlanmalı?</span> <span data-lang="en">How often should blood tests be repeated?</span></li>
                 </ul>
               </div>
             </div>
@@ -642,7 +658,7 @@
 
       <!-- Phone 3: Rx Reminder Bridge -->
       <div class="phone-card">
-        <div class="phone-tag">Reçeteler / Prescriptions</div>
+        <div class="phone-tag"><span data-lang="tr">Reçeteler</span> <span data-lang="en">Prescriptions</span></div>
         <div class="phone-content">
           <div class="phone-header">
             <div class="phone-bar"></div>
@@ -653,24 +669,26 @@
             </div>
           </div>
           <div class="phone-body">
-            <div class="phone-label">Eklenen İlaçlar / Added Medications</div>
+            <div class="phone-label">
+              <span data-lang="tr">Eklenen İlaçlar</span> <span data-lang="en">Added Medications</span>
+            </div>
             <div class="rx-list">
               <div class="rx-item">
                 <div>
                   <div class="rx-med">Amlodipin 5 mg</div>
-                  <div class="rx-dose">2×1 Sabah / Akşam</div>
+                  <div class="rx-dose"><span data-lang="tr">2×1 Sabah / Akşam</span> <span data-lang="en">2×1 Morning / Evening</span></div>
                 </div>
                 <span class="rx-schedule">08:00 · 20:00</span>
               </div>
               <div class="rx-item">
                 <div>
                   <div class="rx-med">Atorvastatin 20 mg</div>
-                  <div class="rx-dose">1×1 Akşam</div>
+                  <div class="rx-dose"><span data-lang="tr">1×1 Akşam</span> <span data-lang="en">1×1 Evening</span></div>
                 </div>
                 <span class="rx-schedule">20:00</span>
               </div>
             </div>
-            <button class="rx-btn">Takvime Ekle / Add to Phone Calendar</button>
+            <button class="rx-btn"><span data-lang="tr">Takvime Ekle</span> <span data-lang="en">Add to Phone Calendar</span></button>
           </div>
           <div class="phone-footer">
             <span class="time">10:44</span>
@@ -688,27 +706,29 @@
 
   <!-- ===== Feature Cards ===== -->
   <section class="features">
-    <h2 class="section-title">Özellikler &nbsp;|&nbsp; Features</h2>
+    <h2 class="section-title">
+      <span data-lang="tr">Özellikler</span> &nbsp;|&nbsp; <span data-lang="en">Features</span>
+    </h2>
     <div class="features-grid">
       <div class="feature-card">
         <div class="feature-icon">🔒</div>
-        <h3>Sıfır Bulut / Zero Cloud</h3>
-        <p>Tüm verileriniz yalnızca cihazınızda saklanır. Hiçbir şey sunucuya yüklenmez.</p>
+        <h3><span data-lang="tr">Sıfır Bulut</span> <span data-lang="en">Zero Cloud</span></h3>
+        <p><span data-lang="tr">Tüm verileriniz yalnızca cihazınızda saklanır. Hiçbir şey sunucuya yüklenmez.</span> <span data-lang="en">All your data is stored only on your device. Nothing is uploaded to a server.</span></p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🧠</div>
-        <h3>Yerel AI / On-Device AI</h3>
-        <p>Canlı laboratuvar sonuçlarınızın cihaz içi özetini, çevrimdışı olarak alın.</p>
+        <h3><span data-lang="tr">Yerel AI</span> <span data-lang="en">On-Device AI</span></h3>
+        <p><span data-lang="tr">Canlı laboratuvar sonuçlarınızın cihaz içi özetini, çevrimdışı olarak alın.</span> <span data-lang="en">Get on-device summaries of your live lab results, offline.</span></p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">👨‍👩‍👧‍👦</div>
-        <h3>Aile Tresoru / Family Vault</h3>
-        <p>Aile üyeleriniz için ayrı profiller oluşturun ve belgelerini tek yerde tutun.</p>
+        <h3><span data-lang="tr">Aile Tresoru</span> <span data-lang="en">Family Vault</span></h3>
+        <p><span data-lang="tr">Aile üyeleriniz için ayrı profiller oluşturun ve belgelerini tek yerde tutun.</span> <span data-lang="en">Create separate profiles for your family members and keep their documents in one place.</span></p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">💊</div>
-        <h3>Reçeteler / Prescriptions</h3>
-        <p>Eczane reçetelerinden ilaçları çıkarın ve telefon takviminize ekleyin.</p>
+        <h3><span data-lang="tr">Reçeteler</span> <span data-lang="en">Prescriptions</span></h3>
+        <p><span data-lang="tr">Eczane reçetelerinden ilaçları çıkarın ve telefon takviminize ekleyin.</span> <span data-lang="en">Extract medications from pharmacy prescriptions and add them to your phone calendar.</span></p>
       </div>
     </div>
   </section>
@@ -716,9 +736,9 @@
   <!-- ===== Medical Disclaimer ===== -->
   <section class="disclaimer">
     <div class="box">
-      <strong>🩺 Tıbbi Uyarı / Medical Disclaimer</strong>
-      <p>VittaDoc, yalnızca tıbbi belgelerinizi düzenlemek ve hatırlatmak için bir araçtır. Teşhis koymaz, tedavi önerisinde bulunmaz ve profesyonel tıbbi tavsiyenin yerini geçemez. Herhangi bir tıbbi kararla ilgili olarak her zaman lisanslı bir sağlık profesionalesine danışın.</p>
-      <p>VittaDoc is a tool for organizing and reminding you of your medical records only. It does not diagnose, does not provide treatment advice, and is not a substitute for professional medical advice. Always consult a licensed healthcare professional for any medical decisions.</p>
+      <strong>🩺 <span data-lang="tr">Tıbbi Uyarı</span> <span data-lang="en">Medical Disclaimer</span></strong>
+      <p><span data-lang="tr">VittaDoc, yalnızca tıbbi belgelerinizi düzenlemek ve hatırlatmak için bir araçtır. Teşhis koymaz, tedavi önerisinde bulunmaz ve profesyonel tıbbi tavsiyenin yerini geçemez. Herhangi bir tıbbi kararla ilgili olarak her zaman lisanslı bir sağlık profesyoneline danışın.</span></p>
+      <p><span data-lang="en">VittaDoc is a tool for organizing and reminding you of your medical records only. It does not diagnose, does not provide treatment advice, and is not a substitute for professional medical advice. Always consult a licensed healthcare professional for any medical decisions.</span></p>
     </div>
   </section>
 
@@ -729,9 +749,9 @@
       <span>F4M3DuDe Co.</span>
     </div>
     <div class="footer-links">
-      <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Gizlilik Politikası / Privacy Policy</a>
-      <a href="#">İletişim / Contact</a>
-      <a href="#">Hakkında / About</a>
+      <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer"><span data-lang="tr">Gizlilik Politikası</span> <span data-lang="en">Privacy Policy</span></a>
+      <a href="#"><span data-lang="tr">İletişim</span> <span data-lang="en">Contact</span></a>
+      <a href="#"><span data-lang="tr">Hakkında</span> <span data-lang="en">About</span></a>
     </div>
     <div class="footer-copy">
       © 2026 F4M3DuDe Co. — VittaDoc v1.3.0 · Low-Fantasy Northern Medieval · 100% Offline
@@ -740,15 +760,48 @@
 
   <script>
     // Language toggle TR | EN
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+
+      const trSpan = document.querySelector('#langToggle span[data-lang="tr"]');
+      const enSpan = document.querySelector('#langToggle span[data-lang="en"]');
+
+      if (trSpan && enSpan) {
+        if (lang === 'tr') {
+          trSpan.classList.add('active');
+          enSpan.classList.remove('active');
+        } else {
+          enSpan.classList.add('active');
+          trSpan.classList.remove('active');
+        }
+      }
+
+      localStorage.setItem('vittadoc-lang', lang);
+    }
+
     const toggle = document.getElementById('langToggle');
     if (toggle) {
       toggle.addEventListener('click', () => {
-        const tr = toggle.children[0];
-        const en = toggle.children[2];
-        const trActive = tr.classList.contains('active');
-        tr.classList.toggle('active', !trActive);
+        const current = document.body.className;
+        if (current === 'lang-tr' || current === '') {
+          setLang('en');
+        } else {
+          setLang('tr');
+        }
       });
     }
+
+    // Default language: auto-detect or fallback to TR
+    (function() {
+      const saved = localStorage.getItem('vittadoc-lang');
+      if (saved) {
+        setLang(saved);
+      } else if (navigator.language && navigator.language.startsWith('en')) {
+        setLang('en');
+      } else {
+        setLang('tr');
+      }
+    })();
   </script>
 </body>
 </html>
